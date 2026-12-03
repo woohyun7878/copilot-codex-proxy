@@ -32,7 +32,7 @@ request multipliers, limits, and terms still apply.
    $env:CODEX_COPILOT_PROXY_KEY = $key
    ```
 
-4. Back up `~\.codex\config.toml` and set these provider fields, preserving other
+4. Back up `~\.codex\config.toml` and add these provider field lines, preserving other
    settings. Select a model actually returned by `/v1/models` that supports the
    Responses endpoint; there are no model aliases or protocol fallbacks.
 
