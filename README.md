@@ -1,13 +1,14 @@
 # Copilot Codex Proxy
+A lightweight proxy that lets you use GitHub Copilot as the backend for OpenAI Codex.
 
-A dependency-free, authenticated, loopback-only proxy from OpenAI's native
-Responses protocol to **GitHub Copilot**. It never uses a ChatGPT subscription
+As a Microsoft engineer with access to GitHub Copilot, I built this proxy because I prefer the Codex agent 
+experience and developer workflow. The proxy translates OpenAI's native Responses API requests into 
+GitHub Copilot requests and streams responses back to Codex. It never uses a ChatGPT subscription
 or an OpenAI API key. Requires Node.js 22.17+.
 
 This is an unofficial integration, not supported by GitHub or OpenAI. Confirm
 that your organization's policy permits it. Copilot model availability, premium
-request multipliers, limits, and terms still apply. Do not send organizational
-code until your organization approves this integration.
+request multipliers, limits, and terms still apply. 
 
 ## Windows setup
 
@@ -37,7 +38,7 @@ code until your organization approves this integration.
 
    ```toml
    model_provider = "copilot-local"
-   model = "YOUR_AVAILABLE_RESPONSES_MODEL"
+   model = "YOUR_AVAILABLE_RESPONSES_MODEL" // ex. "gpt-6-astra"
 
    [model_providers.copilot-local]
    name = "GitHub Copilot (local)"
