@@ -12,58 +12,6 @@ request multipliers, limits, and terms still apply.
 
 ## Windows setup
 
-### Terminal launcher
-
-From this directory, install the small **launcher-only** TOML parser once, then
-open the keyboard-driven menu:
-
-```powershell
-npm install
-.\launcher.ps1
-```
-
-`pnpm install --frozen-lockfile` is the locked-install alternative when pnpm is
-available. `npm run launcher` or `node .\launcher.mjs` opens the same menu.
-The proxy and authentication runtime remain dependency-free; `npm start` still
-starts **only the proxy**.
-
-```text
-Main menu                     Advanced
-  1. Setup check                1. Start proxy
-  2. Open Codex                 2. Start Codex
-  3. Advanced                   3. Kill proxy
-  4. Exit                       4. Back
-```
-
-Enter a number and press Enter. `q`, Ctrl+C, or end-of-input exits; `b` goes
-back from Advanced. Invalid input and action failures return to the menu.
-Closing the menu leaves a started proxy running in its own visible terminal.
-
-- **Setup check** is read-only. PASS/FAIL diagnostics cover Node, local
-  credentials/key, Codex Desktop, actual TOML syntax, the selected default
-  profile, and the provider fields below. It never prints keys or file contents,
-  rewrites configuration, authenticates, or makes an account/inference request.
-  A stored credential is not proof of current online entitlement. Model
-  availability and project, managed, or launch-time overrides remain unverified.
-  Keep provider definitions at the root, not inside a profile.
-- **Open Codex** checks prerequisites, starts a proxy if absent, or reuses a
-  verified proxy from this installation. Authenticated local readiness must
-  succeed before Desktop launches with the key. Fully quit Desktop first.
-  Failed authentication, startup, or an unverified port listener blocks launch.
-- **Advanced** retains independent starts: Start proxy does not require Codex
-  installation/configuration; Start Codex requires an already ready proxy and
-  never starts one. Kill proxy requires confirmation (default **No**) and
-  rechecks the exact executable, absolute server script, port, Windows user,
-  and process start identity. It never stops Codex or a process identified only
-  by its port/name. Uncertain identities are refused, including relative-script
-  `node server.mjs` launches; use the menu or `start-proxy.ps1` for verified
-  ownership. A startup terminal without a listener may need closing manually.
-
-For a read-only, noninteractive check use `.\launcher.ps1 -Check` (exit 0 on
-success, 1 on failed checks). `.\launcher.ps1 -Port 17689` uses a different port;
-the TOML `base_url` must match. The standalone proxy and Codex scripts also
-accept `-Port`, with the existing default of 17688.
-
 ### First-time manual configuration
 
 1. Clone this repository into a user-private directory.
@@ -72,10 +20,6 @@ accept `-Port`, with the existing default of 17688.
    ```powershell
    node .\authenticate.mjs --login YOUR_GITHUB_LOGIN
    ```
-
-   Complete device authorization at `https://github.com/login/device`. The
-   script verifies the exact account and Copilot entitlement before saving
-   credentials. It does not import credentials from other applications.
 
 3. Configure the local key for Codex without displaying it:
 
@@ -104,24 +48,53 @@ accept `-Port`, with the existing default of 17688.
    supports_websockets = false
    ```
 
-5. Use **Open Codex** in `.\launcher.ps1` for the combined workflow, or start
-   only the proxy:
+5. Use **Open Codex** in `.\launcher.ps1` for the combined workflow, or manually start the proxy and Codex:
 
    ```powershell
    .\start-proxy.ps1
+
+   # in a separate terminal
+   .\start-codex.ps1
    ```
-
-6. Fully quit Codex Desktop before running `.\start-codex.ps1`. The launcher
-   supplies the key to the new Desktop process. An existing Desktop process
-   cannot inherit a newly configured environment variable.
-
-No automatic startup, scheduled task, firewall rule, administrator elevation, or
-machine-wide setting is installed.
 
 For an already configured Windows installation, `.\connect-windows.ps1
 -GitHubLogin YOUR_GITHUB_LOGIN` performs device authorization, sets the local key,
 starts a visible proxy terminal, checks readiness, and launches Desktop. Fully
 quit Desktop first. It does not write or replace your Codex configuration.
+
+
+### Using the Terminal launcher
+
+From this directory, install the small **launcher-only** TOML parser once, then
+open the keyboard-driven menu:
+
+```powershell
+npm install
+.\launcher.ps1
+```
+
+`pnpm install --frozen-lockfile` is the locked-install alternative when pnpm is
+available. `npm run launcher` or `node .\launcher.mjs` opens the same menu. `npm start` still
+starts **only the proxy**.
+
+```text
+Main menu                     Advanced
+  1. Setup check                1. Start proxy
+  2. Open Codex                 2. Start Codex
+  3. Advanced                   3. Kill proxy
+  4. Exit                       4. Back
+```
+
+Enter a number and press Enter. `q`, Ctrl+C, or end-of-input exits; `b` goes
+back from Advanced.
+
+- **Setup check** is read-only. PASS/FAIL diagnostics cover Node, local
+  credentials/key, Codex Desktop, actual TOML syntax, the selected default
+  profile, and the provider fields below.
+- **Open Codex** in the main menu starts both the proxy and Codex. 
+- **Advanced** retains independent starts: Start proxy does not require Codex
+  installation/configuration; Start Codex requires an already ready proxy and
+  never starts one. 
 
 ## Authentication and storage
 
