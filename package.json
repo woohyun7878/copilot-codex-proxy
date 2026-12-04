@@ -11,7 +11,11 @@
   "scripts": {
     "start": "node server.mjs",
     "auth": "node authenticate.mjs",
+    "launcher": "node launcher.mjs",
     "test": "node --test"
+  },
+  "dependencies": {
+    "smol-toml": "1.4.2"
   },
   "repository": {
     "type": "git",

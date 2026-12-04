@@ -12,6 +12,60 @@ request multipliers, limits, and terms still apply.
 
 ## Windows setup
 
+### Terminal launcher
+
+From this directory, install the small **launcher-only** TOML parser once, then
+open the keyboard-driven menu:
+
+```powershell
+npm install
+.\launcher.ps1
+```
+
+`pnpm install --frozen-lockfile` is the locked-install alternative when pnpm is
+available. `npm run launcher` or `node .\launcher.mjs` opens the same menu.
+The proxy and authentication runtime remain dependency-free; `npm start` still
+starts **only the proxy**.
+
+```text
+Main menu                     Advanced
+  1. Setup check                1. Start proxy
+  2. Open Codex                 2. Start Codex
+  3. Advanced                   3. Kill proxy
+  4. Exit                       4. Back
+```
+
+Enter a number and press Enter. `q`, Ctrl+C, or end-of-input exits; `b` goes
+back from Advanced. Invalid input and action failures return to the menu.
+Closing the menu leaves a started proxy running in its own visible terminal.
+
+- **Setup check** is read-only. PASS/FAIL diagnostics cover Node, local
+  credentials/key, Codex Desktop, actual TOML syntax, the selected default
+  profile, and the provider fields below. It never prints keys or file contents,
+  rewrites configuration, authenticates, or makes an account/inference request.
+  A stored credential is not proof of current online entitlement. Model
+  availability and project, managed, or launch-time overrides remain unverified.
+  Keep provider definitions at the root, not inside a profile.
+- **Open Codex** checks prerequisites, starts a proxy if absent, or reuses a
+  verified proxy from this installation. Authenticated local readiness must
+  succeed before Desktop launches with the key. Fully quit Desktop first.
+  Failed authentication, startup, or an unverified port listener blocks launch.
+- **Advanced** retains independent starts: Start proxy does not require Codex
+  installation/configuration; Start Codex requires an already ready proxy and
+  never starts one. Kill proxy requires confirmation (default **No**) and
+  rechecks the exact executable, absolute server script, port, Windows user,
+  and process start identity. It never stops Codex or a process identified only
+  by its port/name. Uncertain identities are refused, including relative-script
+  `node server.mjs` launches; use the menu or `start-proxy.ps1` for verified
+  ownership. A startup terminal without a listener may need closing manually.
+
+For a read-only, noninteractive check use `.\launcher.ps1 -Check` (exit 0 on
+success, 1 on failed checks). `.\launcher.ps1 -Port 17689` uses a different port;
+the TOML `base_url` must match. The standalone proxy and Codex scripts also
+accept `-Port`, with the existing default of 17688.
+
+### First-time manual configuration
+
 1. Clone this repository into a user-private directory.
 2. Authenticate the GitHub identity that has the intended Copilot entitlement:
 
@@ -32,13 +86,14 @@ request multipliers, limits, and terms still apply.
    $env:CODEX_COPILOT_PROXY_KEY = $key
    ```
 
-4. Back up `~\.codex\config.toml` and add these provider field lines, preserving other
-   settings. Select a model actually returned by `/v1/models` that supports the
-   Responses endpoint; there are no model aliases or protocol fallbacks.
+4. Back up `~\.codex\config.toml` (or `$env:CODEX_HOME\config.toml` when
+   `CODEX_HOME` is set) and add these provider fields, preserving other settings.
+   Select a model actually returned by `/v1/models` that supports the Responses
+   endpoint; there are no model aliases or protocol fallbacks.
 
    ```toml
    model_provider = "copilot-local"
-   model = "YOUR_AVAILABLE_RESPONSES_MODEL" // ex. "gpt-6-astra"
+   model = "YOUR_AVAILABLE_RESPONSES_MODEL" # ex. "gpt-6-astra"
 
    [model_providers.copilot-local]
    name = "GitHub Copilot (local)"
@@ -49,7 +104,8 @@ request multipliers, limits, and terms still apply.
    supports_websockets = false
    ```
 
-5. Start the proxy:
+5. Use **Open Codex** in `.\launcher.ps1` for the combined workflow, or start
+   only the proxy:
 
    ```powershell
    .\start-proxy.ps1
@@ -127,7 +183,9 @@ Custom providers apply to local inference. ChatGPT login, cloud tasks, plugins,
 and other Desktop services are separate; this proxy does not reroute them.
 Existing threads may retain their original provider, so start a new local chat.
 
-Run offline tests with `npm test`; no dependency installation is needed.
+After installing the launcher dependency, run offline tests with `npm test`
+(equivalently `node --test`). Tests use synthetic state and controlled launchers;
+they do not open a real Codex account or make inference requests.
 
 ## Attribution
 
