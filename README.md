@@ -14,7 +14,7 @@ request multipliers, limits, and terms still apply.
 
 ### First-time manual configuration
 
-1. Clone this repository into a user-private directory.
+1. Clone this repository into a user-private directory. 
 2. Authenticate the GitHub identity that has the intended Copilot entitlement:
 
    ```powershell
@@ -30,7 +30,7 @@ request multipliers, limits, and terms still apply.
    $env:CODEX_COPILOT_PROXY_KEY = $key
    ```
 
-4. Back up `~\.codex\config.toml` (or `$env:CODEX_HOME\config.toml` when
+4. Install Codex from OpenAI. Back up `~\.codex\config.toml` (or `$env:CODEX_HOME\config.toml` when
    `CODEX_HOME` is set) and add these provider fields, preserving other settings.
    Select a model actually returned by `/v1/models` that supports the Responses
    endpoint; there are no model aliases or protocol fallbacks.
